@@ -1,0 +1,166 @@
+@if (product(); as p) {
+<div class="detail-page">
+  <div class="container">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+      <a routerLink="/">Inicio</a>
+      <span class="material-icons">chevron_right</span>
+      <a routerLink="/products">Productos</a>
+      <span class="material-icons">chevron_right</span>
+      <span>{{ p.name }}</span>
+    </nav>
+
+    <!-- Detalle principal -->
+    <div class="detail-grid">
+
+      <!-- Galería -->
+      <div class="gallery">
+        <div class="main-image">
+          <img [src]="p.images[activeImage()]" [alt]="p.name" />
+          @if (p.badge) {
+            <span class="product-badge">{{ p.badge }}</span>
+          }
+        </div>
+        @if (p.images.length > 1) {
+          <div class="thumbnails">
+            @for (img of p.images; track $index) {
+              <button
+                class="thumb"
+                [class.active]="activeImage() === $index"
+                (click)="changeImage($index)"
+              >
+                <img [src]="img" [alt]="p.name" />
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Info -->
+      <div class="detail-info">
+        <span class="product-category">{{ p.category }}</span>
+        <h1>{{ p.name }}</h1>
+
+        <!-- Rating -->
+        <div class="rating-row">
+          <div class="stars">
+            @for (star of getStars(p.rating); track $index) {
+              <span class="material-icons">{{ star }}</span>
+            }
+          </div>
+          <span class="rating-value">{{ p.rating }}</span>
+          <span class="rating-count">({{ p.reviews | number }} reseñas)</span>
+        </div>
+
+        <!-- Precio -->
+        <div class="price-block">
+          <span class="price">{{ p.price | currency:'EUR':'symbol':'1.2-2' }}</span>
+          @if (p.originalPrice) {
+            <span class="original-price">
+              {{ p.originalPrice | currency:'EUR':'symbol':'1.2-2' }}
+            </span>
+            <span class="discount">
+              -{{ getDiscount(p.price, p.originalPrice) }}%
+            </span>
+          }
+        </div>
+
+        <!-- Descripción -->
+        <p class="description">{{ p.description }}</p>
+
+        <!-- Stock -->
+        <div class="stock-info" [class.low]="p.stock < 10">
+          <span class="material-icons">
+            {{ p.stock > 0 ? 'check_circle' : 'cancel' }}
+          </span>
+          @if (p.stock > 0) {
+            @if (p.stock < 10) {
+              ¡Solo {{ p.stock }} unidades disponibles!
+            } @else {
+              En stock ({{ p.stock }} disponibles)
+            }
+          } @else {
+            Sin stock
+          }
+        </div>
+
+        <!-- Cantidad -->
+        <div class="quantity-row">
+          <span>Cantidad:</span>
+          <div class="qty-control">
+            <button (click)="decreaseQty()" [disabled]="quantity() <= 1">
+              <span class="material-icons">remove</span>
+            </button>
+            <span>{{ quantity() }}</span>
+            <button (click)="increaseQty()" [disabled]="quantity() >= p.stock">
+              <span class="material-icons">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Botones -->
+        <div class="action-buttons">
+          <button
+            class="btn btn-primary"
+            [class.btn-success]="added()"
+            (click)="addToCart()"
+            [disabled]="p.stock === 0"
+          >
+            <span class="material-icons">
+              {{ added() ? 'check' : 'add_shopping_cart' }}
+            </span>
+            {{ added() ? '¡Añadido al carrito!' : 'Añadir al carrito' }}
+          </button>
+          <button
+            class="btn btn-outline"
+            (click)="buyNow()"
+            [disabled]="p.stock === 0"
+          >
+            <span class="material-icons">bolt</span>
+            Comprar ahora
+          </button>
+        </div>
+
+        <!-- Garantías -->
+        <div class="guarantees">
+          <div class="guarantee-item">
+            <span class="material-icons">local_shipping</span>
+            <span>Envío gratis en pedidos +50€</span>
+          </div>
+          <div class="guarantee-item">
+            <span class="material-icons">replay</span>
+            <span>Devolución gratuita 30 días</span>
+          </div>
+          <div class="guarantee-item">
+            <span class="material-icons">security</span>
+            <span>Pago 100% seguro</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Productos relacionados -->
+    @if (related().length > 0) {
+      <section class="related">
+        <h2>También te puede <em>gustar</em></h2>
+        <div class="related-grid">
+          @for (r of related(); track r.id) {
+            <a [routerLink]="['/products', r.id]" class="related-card">
+              <div class="related-image">
+                <img [src]="r.image" [alt]="r.name" loading="lazy" />
+              </div>
+              <div class="related-info">
+                <h4>{{ r.name }}</h4>
+                <span>{{ r.price | currency:'EUR':'symbol':'1.2-2' }}</span>
+              </div>
+            </a>
+          }
+        </div>
+      </section>
+    }
+
+  </div>
+</div>
+}

@@ -1,0 +1,292 @@
+<div class="checkout-page">
+  <div class="container">
+
+    <!-- Pasos -->
+    @if (step() < 3) {
+      <div class="steps">
+        <div class="step" [class.active]="step() >= 1" [class.done]="step() > 1">
+          <div class="step-circle">
+            @if (step() > 1) {
+              <span class="material-icons">check</span>
+            } @else { 1 }
+          </div>
+          <span>Envío</span>
+        </div>
+        <div class="step-line" [class.done]="step() > 1"></div>
+        <div class="step" [class.active]="step() >= 2">
+          <div class="step-circle">2</div>
+          <span>Pago</span>
+        </div>
+      </div>
+    }
+
+    <!-- ══ PASO 1: ENVÍO ══ -->
+    @if (step() === 1) {
+      <div class="checkout-layout">
+        <div class="form-section">
+          <h2>
+            <span class="material-icons">local_shipping</span>
+            Dirección de envío
+          </h2>
+
+          <form [formGroup]="shippingForm" class="form-grid">
+
+            <div class="field full">
+              <label>Nombre completo *</label>
+              <input formControlName="fullName" type="text"
+                placeholder="María García López"
+                [class.error]="isInvalid(shippingForm, 'fullName')" />
+              @if (isInvalid(shippingForm, 'fullName')) {
+                <span class="error-msg">Nombre requerido (mínimo 3 caracteres)</span>
+              }
+            </div>
+
+            <div class="field">
+              <label>Email *</label>
+              <input formControlName="email" type="email"
+                placeholder="maria@ejemplo.com"
+                [class.error]="isInvalid(shippingForm, 'email')" />
+              @if (isInvalid(shippingForm, 'email')) {
+                <span class="error-msg">Email inválido</span>
+              }
+            </div>
+
+            <div class="field">
+              <label>Teléfono *</label>
+              <input formControlName="phone" type="tel"
+                placeholder="612345678"
+                [class.error]="isInvalid(shippingForm, 'phone')" />
+              @if (isInvalid(shippingForm, 'phone')) {
+                <span class="error-msg">Teléfono inválido (9 dígitos)</span>
+              }
+            </div>
+
+            <div class="field full">
+              <label>Dirección *</label>
+              <input formControlName="address" type="text"
+                placeholder="Calle Mayor 123, Piso 2A"
+                [class.error]="isInvalid(shippingForm, 'address')" />
+              @if (isInvalid(shippingForm, 'address')) {
+                <span class="error-msg">Dirección requerida</span>
+              }
+            </div>
+
+            <div class="field">
+              <label>Ciudad *</label>
+              <input formControlName="city" type="text"
+                placeholder="Madrid"
+                [class.error]="isInvalid(shippingForm, 'city')" />
+              @if (isInvalid(shippingForm, 'city')) {
+                <span class="error-msg">Ciudad requerida</span>
+              }
+            </div>
+
+            <div class="field">
+              <label>Código postal *</label>
+              <input formControlName="postalCode" type="text"
+                placeholder="28001"
+                [class.error]="isInvalid(shippingForm, 'postalCode')" />
+              @if (isInvalid(shippingForm, 'postalCode')) {
+                <span class="error-msg">CP inválido (5 dígitos)</span>
+              }
+            </div>
+
+            <div class="field full">
+              <label>País *</label>
+              <select formControlName="country">
+                <option>España</option>
+                <option>México</option>
+                <option>Argentina</option>
+                <option>Colombia</option>
+                <option>Chile</option>
+              </select>
+            </div>
+
+          </form>
+
+          <div class="form-actions">
+            <a routerLink="/cart" class="btn btn-ghost">
+              <span class="material-icons">arrow_back</span>
+              Volver al carrito
+            </a>
+            <button class="btn btn-primary" (click)="nextStep()">
+              Continuar al pago
+              <span class="material-icons">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Resumen lateral -->
+        <ng-container *ngTemplateOutlet="summaryTpl"></ng-container>
+      </div>
+    }
+
+    <!-- ══ PASO 2: PAGO ══ -->
+    @if (step() === 2) {
+      <div class="checkout-layout">
+        <div class="form-section">
+          <h2>
+            <span class="material-icons">credit_card</span>
+            Datos de pago
+          </h2>
+
+          <div class="card-preview">
+            <div class="card-chip">
+              <span class="material-icons">credit_card</span>
+            </div>
+            <div class="card-number-display">
+              {{ paymentForm.get('cardNumber')?.value || '•••• •••• •••• ••••' }}
+            </div>
+            <div class="card-bottom">
+              <div>
+                <p class="card-label">Titular</p>
+                <p>{{ paymentForm.get('cardName')?.value || 'NOMBRE APELLIDO' }}</p>
+              </div>
+              <div>
+                <p class="card-label">Caduca</p>
+                <p>{{ paymentForm.get('expiry')?.value || 'MM/AA' }}</p>
+              </div>
+            </div>
+          </div>
+
+          <form [formGroup]="paymentForm" class="form-grid">
+
+            <div class="field full">
+              <label>Nombre en la tarjeta *</label>
+              <input formControlName="cardName" type="text"
+                placeholder="MARÍA GARCÍA"
+                [class.error]="isInvalid(paymentForm, 'cardName')" />
+              @if (isInvalid(paymentForm, 'cardName')) {
+                <span class="error-msg">Nombre requerido</span>
+              }
+            </div>
+
+            <div class="field full">
+              <label>Número de tarjeta *</label>
+              <input formControlName="cardNumber" type="text"
+                placeholder="1234567890123456" maxlength="16"
+                [class.error]="isInvalid(paymentForm, 'cardNumber')" />
+              @if (isInvalid(paymentForm, 'cardNumber')) {
+                <span class="error-msg">Número inválido (16 dígitos)</span>
+              }
+            </div>
+
+            <div class="field">
+              <label>Fecha de caducidad *</label>
+              <input formControlName="expiry" type="text"
+                placeholder="MM/AA" maxlength="5"
+                [class.error]="isInvalid(paymentForm, 'expiry')" />
+              @if (isInvalid(paymentForm, 'expiry')) {
+                <span class="error-msg">Formato MM/AA</span>
+              }
+            </div>
+
+            <div class="field">
+              <label>CVV *</label>
+              <input formControlName="cvv" type="password"
+                placeholder="•••" maxlength="4"
+                [class.error]="isInvalid(paymentForm, 'cvv')" />
+              @if (isInvalid(paymentForm, 'cvv')) {
+                <span class="error-msg">CVV inválido</span>
+              }
+            </div>
+
+          </form>
+
+          <div class="form-actions">
+            <button class="btn btn-ghost" (click)="prevStep()">
+              <span class="material-icons">arrow_back</span>
+              Volver
+            </button>
+            <button
+              class="btn btn-primary"
+              (click)="placeOrder()"
+              [disabled]="loading()"
+            >
+              @if (loading()) {
+                <span class="spinner"></span>
+                Procesando...
+              } @else {
+                <span class="material-icons">lock</span>
+                Confirmar pedido
+              }
+            </button>
+          </div>
+        </div>
+
+        <ng-container *ngTemplateOutlet="summaryTpl"></ng-container>
+      </div>
+    }
+
+    <!-- ══ PASO 3: CONFIRMACIÓN ══ -->
+    @if (step() === 3) {
+      <div class="confirmation">
+        <div class="confirm-icon">
+          <span class="material-icons">check_circle</span>
+        </div>
+        <h1>¡Pedido confirmado!</h1>
+        <p>Gracias por tu compra. Recibirás un email de confirmación en breve.</p>
+        <div class="confirm-details">
+          <div class="confirm-item">
+            <span class="material-icons">local_shipping</span>
+            <div>
+              <strong>Envío estimado</strong>
+              <span>3-5 días hábiles</span>
+            </div>
+          </div>
+          <div class="confirm-item">
+            <span class="material-icons">support_agent</span>
+            <div>
+              <strong>¿Necesitas ayuda?</strong>
+              <span>hola&#64;novamart.es</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary" (click)="goHome()">
+          <span class="material-icons">home</span>
+          Volver al inicio
+        </button>
+      </div>
+    }
+
+  </div>
+</div>
+
+<!-- Template reutilizable del resumen -->
+<ng-template #summaryTpl>
+  <div class="order-summary">
+    <h3>Resumen del pedido</h3>
+    <div class="summary-items">
+      @for (item of cartService.cartItems(); track item.product.id) {
+        <div class="summary-item">
+          <img [src]="item.product.image" [alt]="item.product.name" />
+          <div class="summary-item-info">
+            <p>{{ item.product.name }}</p>
+            <span>x{{ item.quantity }}</span>
+          </div>
+          <span class="summary-item-price">
+            {{ item.product.price * item.quantity | currency:'EUR':'symbol':'1.2-2' }}
+          </span>
+        </div>
+      }
+    </div>
+    <div class="summary-totals">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>{{ cartService.subtotal() | currency:'EUR':'symbol':'1.2-2' }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Envío</span>
+        @if (cartService.shippingCost() === 0) {
+          <span class="free">Gratis</span>
+        } @else {
+          <span>{{ cartService.shippingCost() | currency:'EUR':'symbol':'1.2-2' }}</span>
+        }
+      </div>
+      <div class="summary-total">
+        <span>Total</span>
+        <span>{{ cartService.total() | currency:'EUR':'symbol':'1.2-2' }}</span>
+      </div>
+    </div>
+  </div>
+</ng-template>

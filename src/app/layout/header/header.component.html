@@ -1,0 +1,72 @@
+<header class="header" [class.scrolled]="true">
+  <div class="container">
+
+    <!-- Logo -->
+    <a routerLink="/" class="logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">Nova<strong>Mart</strong></span>
+    </a>
+
+    <!-- Nav principal -->
+    <nav class="nav" [class.open]="menuOpen()">
+      <a routerLink="/"         routerLinkActive="active" 
+         [routerLinkActiveOptions]="{exact:true}" (click)="menuOpen.set(false)">Inicio</a>
+      <a routerLink="/products" routerLinkActive="active"
+         (click)="menuOpen.set(false)">Productos</a>
+      <a routerLink="/cart"     routerLinkActive="active"
+         (click)="menuOpen.set(false)">Carrito</a>
+    </nav>
+
+    <!-- Acciones -->
+    <div class="actions">
+
+      <!-- Búsqueda -->
+      <div class="search-wrapper">
+        <button class="icon-btn" (click)="toggleSearch()" title="Buscar">
+          <span class="material-icons">{{ searchOpen() ? 'close' : 'search' }}</span>
+        </button>
+
+        <!-- Input de búsqueda -->
+        @if (searchOpen()) {
+          <div class="search-box">
+            <input
+              type="text"
+              placeholder="Buscar productos..."
+              [value]="searchTerm()"
+              (input)="onSearch($event)"
+              autofocus
+            />
+            <!-- Resultados -->
+            @if (searchResults().length > 0) {
+              <ul class="search-results">
+                @for (product of searchResults(); track product.id) {
+                  <li (click)="goToProduct(product.id)">
+                    <img [src]="product.image" [alt]="product.name" />
+                    <div>
+                      <p class="result-name">{{ product.name }}</p>
+                      <p class="result-price">{{ product.price | currency:'EUR':'symbol':'1.2-2' }}</p>
+                    </div>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Carrito -->
+      <button class="icon-btn cart-btn" (click)="goToCart()">
+        <span class="material-icons">shopping_cart</span>
+        @if (cartService.totalItems() > 0) {
+          <span class="badge">{{ cartService.totalItems() }}</span>
+        }
+      </button>
+
+      <!-- Menú hamburguesa (mobile) -->
+      <button class="icon-btn hamburger" (click)="toggleMenu()">
+        <span class="material-icons">{{ menuOpen() ? 'close' : 'menu' }}</span>
+      </button>
+
+    </div>
+  </div>
+</header>

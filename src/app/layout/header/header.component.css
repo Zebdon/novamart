@@ -1,0 +1,195 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--color-border);
+  transition: var(--transition);
+}
+
+.header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  gap: var(--space-lg);
+}
+
+/* ── Logo ── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+.logo-icon {
+  color: var(--color-gold);
+  font-size: 1.2rem;
+  animation: pulse-glow 3s infinite;
+}
+.logo strong {
+  color: var(--color-gold);
+}
+
+/* ── Nav ── */
+.nav {
+  display: flex;
+  gap: var(--space-xl);
+}
+.nav a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  transition: var(--transition);
+  position: relative;
+  padding-bottom: 4px;
+}
+.nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-gold);
+  transition: var(--transition);
+}
+.nav a:hover,
+.nav a.active {
+  color: var(--color-gold);
+}
+.nav a:hover::after,
+.nav a.active::after {
+  width: 100%;
+}
+
+/* ── Acciones ── */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.icon-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  background: transparent;
+  transition: var(--transition);
+}
+.icon-btn:hover {
+  background: rgba(255,255,255,0.08);
+  color: var(--color-gold);
+}
+.icon-btn .material-icons {
+  font-size: 22px;
+}
+
+/* ── Búsqueda ── */
+.search-wrapper {
+  position: relative;
+}
+.search-box {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  width: 320px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  animation: fadeInUp 0.2s ease;
+}
+.search-box input {
+  width: 100%;
+  padding: 14px 16px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+.search-results {
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+  max-height: 300px;
+  overflow-y: auto;
+}
+.search-results li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.search-results li:hover {
+  background: var(--color-surface-2);
+}
+.search-results img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+.result-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.result-price {
+  font-size: 0.8rem;
+  color: var(--color-gold);
+  margin-top: 2px;
+}
+
+/* ── Carrito badge ── */
+.cart-btn .badge {
+  background: var(--color-accent);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 0 4px;
+}
+
+/* ── Mobile ── */
+.hamburger {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .nav {
+    display: none;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    flex-direction: column;
+    padding: var(--space-lg);
+    gap: var(--space-lg);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .nav.open { display: flex; }
+}

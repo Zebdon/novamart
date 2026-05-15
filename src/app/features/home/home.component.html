@@ -1,0 +1,161 @@
+<!-- ══ HERO ══════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="container hero-content">
+    <div class="hero-text">
+      <span class="hero-tag">✦ Nueva colección 2025</span>
+      <h1>Descubre lo<br><em>extraordinario</em></h1>
+      <p>Tecnología, moda y hogar premium. Todo en un solo lugar con envío gratuito en pedidos superiores a 50€.</p>
+      <div class="hero-actions">
+        <a routerLink="/products" class="btn btn-primary">
+          <span class="material-icons">explore</span>
+          Explorar tienda
+        </a>
+        <a routerLink="/products" class="btn btn-outline">
+          Ver ofertas
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <strong>+10k</strong>
+          <span>Clientes</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <strong>500+</strong>
+          <span>Productos</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <strong>4.9★</strong>
+          <span>Valoración</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <div class="hero-card">
+        <img
+          src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800"
+          alt="Producto destacado"
+        />
+        <div class="hero-card-badge">
+          <span class="material-icons">verified</span>
+          Calidad Premium
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ══════════════════════════════════════════ -->
+<section class="features">
+  <div class="container features-grid">
+    <div class="feature-item">
+      <span class="material-icons">local_shipping</span>
+      <div>
+        <h4>Envío gratis</h4>
+        <p>En pedidos +50€</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <span class="material-icons">replay</span>
+      <div>
+        <h4>30 días devolución</h4>
+        <p>Sin preguntas</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <span class="material-icons">security</span>
+      <div>
+        <h4>Pago seguro</h4>
+        <p>SSL certificado</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <span class="material-icons">support_agent</span>
+      <div>
+        <h4>Soporte 24/7</h4>
+        <p>Siempre disponible</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRODUCTOS DESTACADOS ══════════════════════════════ -->
+<section class="featured-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Productos <em>destacados</em></h2>
+      <a routerLink="/products" class="btn btn-outline">
+        Ver todos
+        <span class="material-icons">arrow_forward</span>
+      </a>
+    </div>
+
+    <div class="products-grid">
+      @for (product of featured; track product.id) {
+        <a [routerLink]="['/products', product.id]" class="product-card">
+
+          <!-- Badge -->
+          @if (product.badge) {
+            <span class="product-badge">{{ product.badge }}</span>
+          }
+
+          <!-- Imagen -->
+          <div class="product-image">
+            <img [src]="product.image" [alt]="product.name" loading="lazy" />
+            <div class="product-overlay">
+              <button class="btn btn-primary" (click)="addToCart(product, $event)">
+                <span class="material-icons">add_shopping_cart</span>
+                Añadir
+              </button>
+            </div>
+          </div>
+
+          <!-- Info -->
+          <div class="product-info">
+            <span class="product-category">{{ product.category }}</span>
+            <h3>{{ product.name }}</h3>
+            <div class="product-rating">
+              <span class="material-icons star">star</span>
+              <span>{{ product.rating }}</span>
+              <span class="reviews">({{ product.reviews | number }})</span>
+            </div>
+            <div class="product-price">
+              <span class="price">{{ product.price | currency:'EUR':'symbol':'1.2-2' }}</span>
+              @if (product.originalPrice) {
+                <span class="original-price">
+                  {{ product.originalPrice | currency:'EUR':'symbol':'1.2-2' }}
+                </span>
+                <span class="discount">
+                  -{{ getDiscount(product.price, product.originalPrice) }}%
+                </span>
+              }
+            </div>
+          </div>
+
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ══ BANNER CTA ═════════════════════════════════════════ -->
+<section class="cta-banner">
+  <div class="container cta-content">
+    <div>
+      <h2>¿Listo para empezar?</h2>
+      <p>Únete a más de 10.000 clientes satisfechos</p>
+    </div>
+    <a routerLink="/products" class="btn btn-primary">
+      <span class="material-icons">rocket_launch</span>
+      Comprar ahora
+    </a>
+  </div>
+</section>
